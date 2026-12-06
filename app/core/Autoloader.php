@@ -14,7 +14,18 @@ spl_autoload_register(function (string $class) {
     }
 
     $relativeClass = substr($class, $len);
-    $file = $baseDir . str_replace('\\', DIRECTORY_SEPARATOR, $relativeClass) . '.php';
+    $exactPath = $baseDir . str_replace('\\', DIRECTORY_SEPARATOR, $relativeClass) . '.php';
+    if (file_exists($exactPath)) {
+        require_once $exactPath;
+        return;
+    }
+
+    $parts = explode('\\', $relativeClass);
+    $className = array_pop($parts);
+    $lowerDir = !empty($parts)
+        ? implode(DIRECTORY_SEPARATOR, array_map('strtolower', $parts)) . DIRECTORY_SEPARATOR
+        : '';
+    $file = $baseDir . $lowerDir . $className . '.php';
 
     if (file_exists($file)) {
         require_once $file;

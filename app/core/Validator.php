@@ -90,7 +90,7 @@ class Validator
                 break;
 
             case 'integer':
-                if ($value !== null && $value !== '' && !filter_var($value, FILTER_VALIDATE_INT)) {
+                if ($value !== null && $value !== '' && (is_bool($value) || filter_var($value, FILTER_VALIDATE_INT) === false)) {
                     $this->addError($field, "{$label} must be an integer.");
                 }
                 break;
