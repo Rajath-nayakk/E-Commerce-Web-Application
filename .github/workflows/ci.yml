@@ -1,0 +1,21 @@
+name: PHP Lint & Core Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: PHP syntax check
+        run: find app public tests -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Run DB-free core unit tests
+        run: php tests/test_core_unit.php
